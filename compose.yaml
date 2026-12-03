@@ -1,0 +1,12 @@
+services:
+  rss:
+    image: freshrss/freshrss:1.31.0
+    user: "${UID:-1000}:${GID:-1000}"
+    ports:
+      - "${PORT_UI:-8081}:8080"
+    environment:
+      CRON_MIN: ${CRON_MIN:-2,32}
+      LISTEN: 0.0.0.0:8080
+    volumes:
+      - ./data:/var/www/FreshRSS/data:z
+    restart: unless-stopped
